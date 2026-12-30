@@ -1,4 +1,4 @@
-# Greenwashing RAG
+# Is It Really Green?
 
 A retrieval-augmented system that finds environmental claims in company reports and checks them against cited evidence.
 
