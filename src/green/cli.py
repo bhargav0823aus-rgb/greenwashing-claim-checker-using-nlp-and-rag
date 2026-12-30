@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 
 from .config import companies
 
@@ -18,6 +19,7 @@ def main():
     srv.add_argument("--port", type=int, default=8000)
     sub.add_parser("evaluate", help="run every test in the README and save the results")
     a = p.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # report text can crash some Windows terminals
     if a.command == "evaluate":
         from .evaluate import main as run
         return run()
