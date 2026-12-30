@@ -1,0 +1,23 @@
+[project]
+name = "is-it-really-green"
+version = "0.1.0"
+description = "Checks companies' climate claims against regulator data and answers questions with page citations"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "scikit-learn>=1.10", "pandas", "pyarrow", "pymupdf"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+green = "green.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

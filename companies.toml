@@ -1,0 +1,17 @@
+# Reports to read. `segments` are business units or sites: a figure about one of them
+# cannot be compared with the whole-company total that the regulator publishes.
+[AGL]
+regulator_name = "AGL ENERGY LIMITED"
+segments = ["Bayswater", "Loy Yang", "Liddell Power Station's", "Torrens", "Customer Markets", "Integrated Energy"]
+[[AGL.reports]]
+file = "AGL_FY2024_annual_report.pdf"
+year = 2024
+url = "https://agl.com.au/content/dam/digital/agl/documents/about-agl/investors/2024/240814-2024-agl-annual-report.pdf"
+
+[Origin]
+regulator_name = "ORIGIN ENERGY LIMITED"
+segments = ["Integrated Gas", "Energy Markets", "Eraring", "Australia Pacific LNG", "Octopus", "Shoalhaven"]
+[[Origin.reports]]
+file = "ORG_FY2024_sustainability_report.pdf"
+year = 2024
+url = "https://www.originenergy.com.au/wp-content/uploads/223/Origin_2024_Sustainability_Report.pdf"

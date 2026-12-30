@@ -1,0 +1,180 @@
+{
+  "detector": {
+    "train": 2117,
+    "validation": 265,
+    "test": 265,
+    "claims_in_test": 67,
+    "C": 1,
+    "cut": 0.55,
+    "f1": 0.775,
+    "f1_95ci": [
+      0.692,
+      0.842
+    ],
+    "precision": 0.733,
+    "recall": 0.821,
+    "auroc": 0.942,
+    "average_precision": 0.842,
+    "f1_if_everything_is_a_claim": 0.404
+  },
+  "reports": {
+    "pages": 254,
+    "sentences": 5181,
+    "flagged_as_claims": 473
+  },
+  "search": {
+    "passages": 1702,
+    "keyword": {
+      "hit@1": 0.583,
+      "hit@5": 0.917,
+      "mrr@10": 0.72
+    },
+    "meaning": {
+      "hit@1": 0.375,
+      "hit@5": 0.833,
+      "mrr@10": 0.551
+    },
+    "hybrid": {
+      "hit@1": 0.5,
+      "hit@5": 0.917,
+      "mrr@10": 0.658
+    },
+    "answer in first quote": 0.625,
+    "answer in first two quotes": 0.708,
+    "questions": 24
+  },
+  "verifier_on_generated_sentences": {
+    "true": {
+      "supported": 500
+    },
+    "false": {
+      "contradicted": 500
+    }
+  },
+  "emissions_claims_in_reports": {
+    "labels": {
+      "supported": 6,
+      "unverifiable": 25,
+      "target met": 2,
+      "too early": 1
+    },
+    "why_unverifiable": {
+      "gives no starting year to compare with": 14,
+      "is about one part of the business": 10,
+      "uses an equity-share boundary, not operational control": 8,
+      "includes scope 3, which the regulator does not collect": 7,
+      "is about emissions intensity, not total emissions": 6,
+      "does not say which emission scopes it covers": 5
+    },
+    "checked": [
+      {
+        "company": "AGL",
+        "kind": "change",
+        "claimed": -0.233,
+        "scopes": [
+          1,
+          2
+        ],
+        "base_year": 2019,
+        "year": 2024,
+        "pages": [
+          5,
+          12,
+          35,
+          62
+        ],
+        "label": "supported",
+        "reason": "Claimed -23.3%, regulator data gives -23.3%.",
+        "working": "regulator scope 1 + 2: 43,247,971 t in FY2019, 33,176,089 t in FY2024, a change of -23.3%",
+        "sources": [
+          "corporate_2018-19.csv",
+          "corporate_2023-24.csv"
+        ]
+      },
+      {
+        "company": "AGL",
+        "kind": "target",
+        "claimed": -0.17,
+        "scopes": [
+          1,
+          2
+        ],
+        "base_year": 2019,
+        "year": 2024,
+        "pages": [
+          62,
+          78
+        ],
+        "label": "target met",
+        "reason": "Target -17.0%, result -23.3%.",
+        "working": "regulator scope 1 + 2: 43,247,971 t in FY2019, 33,176,089 t in FY2024, a change of -23.3%",
+        "sources": [
+          "corporate_2018-19.csv",
+          "corporate_2023-24.csv"
+        ]
+      },
+      {
+        "company": "AGL",
+        "kind": "target",
+        "claimed": -0.52,
+        "scopes": [
+          1,
+          2
+        ],
+        "base_year": 2019,
+        "year": 2035,
+        "pages": [
+          62
+        ],
+        "label": "too early",
+        "reason": "The deadline is FY2035. Change so far is -29.0% against a target of -52.0%.",
+        "working": "regulator scope 1 + 2: 43,247,971 t in FY2019, 30,687,158 t in FY2025, a change of -29.0%",
+        "sources": [
+          "corporate_2018-19.csv",
+          "corporate_2024-25.csv"
+        ]
+      },
+      {
+        "company": "Origin",
+        "kind": "change",
+        "claimed": 0.11,
+        "scopes": [
+          1,
+          2
+        ],
+        "base_year": 2023,
+        "year": 2024,
+        "pages": [
+          11
+        ],
+        "label": "supported",
+        "reason": "Claimed +11.0%, regulator data gives +11.6%.",
+        "working": "regulator scope 1 + 2: 15,912,444 t in FY2023, 17,764,886 t in FY2024, a change of +11.6%",
+        "sources": [
+          "corporate_2022-23.csv",
+          "corporate_2023-24.csv"
+        ]
+      },
+      {
+        "company": "Origin",
+        "kind": "amount",
+        "claimed": 17756000.0,
+        "scopes": [
+          1,
+          2
+        ],
+        "base_year": null,
+        "year": 2024,
+        "pages": [
+          11
+        ],
+        "label": "supported",
+        "reason": "The regulator's figure differs by 0.1%.",
+        "working": "claimed 17,756,000 t; regulator scope 1 + 2 FY2024: 17,764,886 t",
+        "sources": [
+          "corporate_2023-24.csv"
+        ]
+      }
+    ]
+  }
+}
