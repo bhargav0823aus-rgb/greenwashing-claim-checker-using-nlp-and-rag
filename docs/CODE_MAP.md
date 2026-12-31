@@ -50,12 +50,12 @@ The emissions that companies must report by law.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Record`](../src/green/regulator.py#L10) | One company's emissions in one year | The evidence that claims are checked against | `Regulator.__init__` |
-| [`.total()`](../src/green/regulator.py#L17) | Adds up the chosen scopes | Claims usually cover scope 1 and 2 together |  |
+| [`.total()`](../src/green/regulator.py#L17) | Adds up the chosen scopes | Claims usually cover scope 1 and 2 together | any code that has one |
 | [`_number()`](../src/green/regulator.py#L21) | Turns "32,911,665" into a number | The files contain commas and other marks | `Regulator.__init__` |
 | [`class Regulator`](../src/green/regulator.py#L26) | All records, by company and year | Quick to look up | `App.__init__` in server.py, `main` in evaluate.py |
-| [`.__init__()`](../src/green/regulator.py#L27) | Reads the yearly files | The column names differ slightly between years |  |
-| [`.get()`](../src/green/regulator.py#L39) | Finds one record | Used for every check |  |
-| [`.latest_year()`](../src/green/regulator.py#L42) | Finds the newest year for a company | Shows progress towards future targets |  |
+| [`.__init__()`](../src/green/regulator.py#L27) | Reads the yearly files | The column names differ slightly between years | runs when you create one |
+| [`.get()`](../src/green/regulator.py#L39) | Finds one record | Used for every check | any code that has one |
+| [`.latest_year()`](../src/green/regulator.py#L42) | Finds the newest year for a company | Shows progress towards future targets | any code that has one |
 
 ## detector.py
 
@@ -86,7 +86,7 @@ Compares a claim with the regulator's data.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Verdict`](../src/green/verify.py#L12) | The result, the reason, the calculation and the sources | Anyone can check the working | `check` |
-| [`.as_dict()`](../src/green/verify.py#L18) | Turns it into plain data | Needed for the JSON output |  |
+| [`.as_dict()`](../src/green/verify.py#L18) | Turns it into plain data | Needed for the JSON output | any code that has one |
 | [`_grade()`](../src/green/verify.py#L22) | Turns a difference into supported, close or contradicted | One place for the limits | `check` |
 | [`check()`](../src/green/verify.py#L26) | Judges one claim | Says "unverifiable" when the data cannot answer | `App.check` in server.py, `make_server` in server.py, `read_real_claims` in evaluate.py, `test_verifier` in evaluate.py |
 
@@ -98,8 +98,8 @@ Finds the passages that answer a question.
 |---|---|---|---|
 | [`simplify()`](../src/green/retrieval.py#L12) | Makes "per cent" and "%" the same | Both are used in the reports | `Retriever.__init__`, `ungrounded` in answer.py |
 | [`class Retriever`](../src/green/retrieval.py#L16) | A search index over all passages | Used for every question | `App.__init__` in server.py, `main` in evaluate.py |
-| [`.__init__()`](../src/green/retrieval.py#L17) | Prepares keyword search and search by meaning | Done once |  |
-| [`.search()`](../src/green/retrieval.py#L34) | Ranks the passages for a question | Keyword search is the default, because it did best |  |
+| [`.__init__()`](../src/green/retrieval.py#L17) | Prepares keyword search and search by meaning | Done once | runs when you create one |
+| [`.search()`](../src/green/retrieval.py#L34) | Ranks the passages for a question | Keyword search is the default, because it did best | any code that has one |
 
 ## answer.py
 
@@ -120,9 +120,9 @@ A small web service that runs on your computer only.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class App`](../src/green/server.py#L21) | Holds the data and answers requests | Loaded once, then quick | `main` in cli.py |
-| [`.__init__()`](../src/green/server.py#L22) | Loads the reports and the regulator data | Tests can pass in their own small data |  |
-| [`.ask()`](../src/green/server.py#L27) | Answers a question | Checks the input first |  |
-| [`.check()`](../src/green/server.py#L35) | Checks a claim | Checks the input first |  |
+| [`.__init__()`](../src/green/server.py#L22) | Loads the reports and the regulator data | Tests can pass in their own small data | runs when you create one |
+| [`.ask()`](../src/green/server.py#L27) | Answers a question | Checks the input first | any code that has one |
+| [`.check()`](../src/green/server.py#L35) | Checks a claim | Checks the input first | any code that has one |
 | [`make_server()`](../src/green/server.py#L45) | Creates the web server | Listens only to this computer | `main` in cli.py |
 
 ## cli.py
