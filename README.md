@@ -56,6 +56,12 @@ report PDFs ─► sentences with page numbers ─┬─► claim detector
 
 **The language model is optional.** Without one, answers are exact quotes. With one, the written answer is thrown away if it cites no passage, or contains a number that is not in the passages it cites. That check is tested with stand-in answers. It has not been measured with a real model.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 45 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
