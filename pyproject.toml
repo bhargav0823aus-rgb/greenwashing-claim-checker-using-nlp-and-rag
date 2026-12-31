@@ -1,5 +1,5 @@
 [project]
-name = "is-it-really-green"
+name = "greenwashing-claim-checker-using-nlp-and-rag"
 version = "0.1.0"
 description = "Checks companies' climate claims against regulator data and answers questions with page citations"
 requires-python = ">=3.11"

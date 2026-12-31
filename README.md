@@ -1,4 +1,4 @@
-# Is It Really Green?
+# Greenwashing Claim Checker Using NLP and RAG
 
 Companies publish climate claims. Australian companies above a size limit must also report their emissions to the government. This project puts the two side by side.
 

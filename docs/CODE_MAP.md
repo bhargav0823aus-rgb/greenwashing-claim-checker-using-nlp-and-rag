@@ -1,4 +1,4 @@
-# Code map: Is It Really Green?
+# Code map: Greenwashing Claim Checker Using NLP and RAG
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
