@@ -52,9 +52,9 @@ The emissions that companies must report by law.
 | [`class Record`](../src/green/regulator.py#L10) | One company's emissions in one year | The evidence that claims are checked against | `Regulator.__init__` |
 | [`.total()`](../src/green/regulator.py#L17) | Adds up the chosen scopes | Claims usually cover scope 1 and 2 together | any code that has one |
 | [`_number()`](../src/green/regulator.py#L21) | Turns "32,911,665" into a number | The files contain commas and other marks | `Regulator.__init__` |
-| [`class Regulator`](../src/green/regulator.py#L26) | All records, by company and year | Quick to look up | `App.__init__` in server.py, `main` in evaluate.py |
-| [`.__init__()`](../src/green/regulator.py#L27) | Reads the yearly files | The column names differ slightly between years | runs when you create one |
-| [`.get()`](../src/green/regulator.py#L39) | Finds one record | Used for every check | any code that has one |
+| [`class Regulator`](../src/green/regulator.py#L26) | Holds every record, sorted by company and year | Each claim needs a quick look at one or two exact years | `App.__init__` in server.py, `main` in evaluate.py |
+| [`.__init__()`](../src/green/regulator.py#L27) | Reads one file per year and builds the lookup table | The column names differ slightly between years, and this hides the difference | runs when you create one |
+| [`.get()`](../src/green/regulator.py#L39) | Finds the record of one company in one year | Returns nothing if there is none, which makes the claim "unverifiable" | any code that has one |
 | [`.latest_year()`](../src/green/regulator.py#L42) | Finds the newest year for a company | Shows progress towards future targets | any code that has one |
 
 ## detector.py
@@ -66,7 +66,7 @@ Decides whether a sentence is an environmental claim.
 | [`build()`](../src/green/detector.py#L18) | Creates the model with given settings | Several settings are tried | `train_and_test` |
 | [`load_split()`](../src/green/detector.py#L24) | Reads one part of the labelled data | Training, validation or test | `train_and_test` |
 | [`train_and_test()`](../src/green/detector.py#L29) | Chooses settings, then scores once on the test part | Produces the detector numbers in the README | `main` in evaluate.py |
-| [`detect()`](../src/green/detector.py#L54) | Judges new sentences | Used on the real reports | `main` in evaluate.py |
+| [`detect()`](../src/green/detector.py#L54) | Judges whether each new sentence is an environmental claim | Picks out the few hundred sentences worth checking from thousands | `main` in evaluate.py |
 
 ## claims.py
 
@@ -75,7 +75,7 @@ Turns a claim into something that can be calculated.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Claim`](../src/green/claims.py#L22) | What a claim says: how much, which scopes, from when to when | The checker needs these facts, not the wording | `parse` |
-| [`full_year()`](../src/green/claims.py#L31) | Turns "24" into 2024 | Reports write years in several ways | `parse` |
+| [`full_year()`](../src/green/claims.py#L31) | Turns a short year such as "24" into 2024 | Reports write FY24, FY2024 and 2023-24 for the same year | `parse` |
 | [`scopes_in()`](../src/green/claims.py#L35) | Finds which emission scopes a sentence names | "Scope 1, 2 and 3" must give all three | `parse` |
 | [`parse()`](../src/green/claims.py#L43) | Reads a sentence and returns its claims, with reasons it might not be checkable | The hardest part: a target must not be mistaken for a result | `App.check` in server.py, `read_real_claims` in evaluate.py, `test_verifier` in evaluate.py |
 
@@ -88,7 +88,7 @@ Compares a claim with the regulator's data.
 | [`class Verdict`](../src/green/verify.py#L12) | The result, the reason, the calculation and the sources | Anyone can check the working | `check` |
 | [`.as_dict()`](../src/green/verify.py#L18) | Turns it into plain data | Needed for the JSON output | any code that has one |
 | [`_grade()`](../src/green/verify.py#L22) | Turns a difference into supported, close or contradicted | One place for the limits | `check` |
-| [`check()`](../src/green/verify.py#L26) | Judges one claim | Says "unverifiable" when the data cannot answer | `App.check` in server.py, `make_server` in server.py, `read_real_claims` in evaluate.py, `test_verifier` in evaluate.py |
+| [`check()`](../src/green/verify.py#L26) | Compares one claim with the regulator's figures and gives a verdict | The heart of the project. It says "unverifiable" when the data cannot answer | `App.check` in server.py, `make_server` in server.py, `read_real_claims` in evaluate.py, `test_verifier` in evaluate.py |
 
 ## retrieval.py
 
@@ -98,7 +98,7 @@ Finds the passages that answer a question.
 |---|---|---|---|
 | [`simplify()`](../src/green/retrieval.py#L12) | Makes "per cent" and "%" the same | Both are used in the reports | `Retriever.__init__`, `ungrounded` in answer.py |
 | [`class Retriever`](../src/green/retrieval.py#L16) | A search index over all passages | Used for every question | `App.__init__` in server.py, `main` in evaluate.py |
-| [`.__init__()`](../src/green/retrieval.py#L17) | Prepares keyword search and search by meaning | Done once | runs when you create one |
+| [`.__init__()`](../src/green/retrieval.py#L17) | Prepares the passages for keyword search and for search by meaning | The slow part, done once, so that every question is quick | runs when you create one |
 | [`.search()`](../src/green/retrieval.py#L34) | Ranks the passages for a question | Keyword search is the default, because it did best | any code that has one |
 
 ## answer.py
@@ -110,7 +110,7 @@ Answers questions, always with page numbers.
 | [`cite()`](../src/green/answer.py#L28) | Gives the company, report and page of a passage | Every quote needs its source | `answer`, `quote_answer` |
 | [`quote_answer()`](../src/green/answer.py#L32) | Picks the best sentences and quotes them exactly | Works without any language model | `answer`, `test_search` in evaluate.py |
 | [`ungrounded()`](../src/green/answer.py#L49) | Lists what is wrong with a written answer | Catches missing citations and invented numbers | `answer` |
-| [`call_llm()`](../src/green/answer.py#L61) | Asks a language model, if you have set one up | Optional | `answer` |
+| [`call_llm()`](../src/green/answer.py#L61) | Sends the question and the quotes to a language model, if you have set one up | Optional. Without it, you still get exact quotes with page numbers | `answer` |
 | [`answer()`](../src/green/answer.py#L74) | Searches, quotes, and checks any written answer | The function that everything else calls | `App.ask` in server.py, `ungrounded` |
 
 ## server.py
@@ -121,9 +121,9 @@ A small web service that runs on your computer only.
 |---|---|---|---|
 | [`class App`](../src/green/server.py#L21) | Holds the data and answers requests | Loaded once, then quick | `main` in cli.py |
 | [`.__init__()`](../src/green/server.py#L22) | Loads the reports and the regulator data | Tests can pass in their own small data | runs when you create one |
-| [`.ask()`](../src/green/server.py#L27) | Answers a question | Checks the input first | any code that has one |
-| [`.check()`](../src/green/server.py#L35) | Checks a claim | Checks the input first | any code that has one |
-| [`make_server()`](../src/green/server.py#L45) | Creates the web server | Listens only to this computer | `main` in cli.py |
+| [`.ask()`](../src/green/server.py#L27) | Checks the question, searches the reports and returns an answer with sources | An empty question or an unknown company gets a clear error message | any code that has one |
+| [`.check()`](../src/green/server.py#L35) | Reads the claims in a sentence and compares each one with the regulator's data | A missing year or an unknown company gets a clear error message | any code that has one |
+| [`make_server()`](../src/green/server.py#L45) | Creates the web server and connects it to the app | It listens only to this computer, so nobody else can reach it | `main` in cli.py |
 
 ## cli.py
 
