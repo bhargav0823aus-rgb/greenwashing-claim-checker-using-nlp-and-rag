@@ -10,6 +10,10 @@ It does three things:
 
 It never says a company is greenwashing. It says what one claim states, what one source shows, and leaves the judgement to a person.
 
+![How a claim is checked and a question is answered](images/how-it-works.png)
+
+*The numbers are a real example from the results below.*
+
 ## What it found
 
 Two FY2024 reports, 254 pages: AGL's annual report and Origin's sustainability report.
